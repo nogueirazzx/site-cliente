@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Menu, X, Scale } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet';
 import { Logo } from '@/components/logo';
 import { cn } from '@/lib/utils';
 
@@ -17,7 +17,6 @@ const navLinks = [
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -50,34 +49,34 @@ export default function Header() {
         </nav>
 
         <div className="md:hidden">
-          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+          <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="text-white hover:bg-gray-800">
                 <Menu className="h-6 w-6" />
                 <span className="sr-only">Abrir menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="bg-black text-white p-6 border-l-gray-800">
+            <SheetContent side="right" className="bg-black text-white p-6 border-l-gray-800 w-[80vw]">
               <div className="flex flex-col h-full">
                 <div className="flex justify-between items-center mb-8">
                   <Logo className="text-primary" />
-                  <SheetTrigger asChild>
+                  <SheetClose asChild>
                      <Button variant="ghost" size="icon" className="text-white hover:bg-gray-800">
                         <X className="h-6 w-6" />
                         <span className="sr-only">Fechar menu</span>
                       </Button>
-                  </SheetTrigger>
+                  </SheetClose>
                 </div>
                 <nav className="flex flex-col space-y-6">
                   {navLinks.map((link) => (
-                    <Link
-                      key={link.name}
-                      href={link.href}
-                      className="text-lg font-medium text-white hover:text-primary transition-colors"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {link.name}
-                    </Link>
+                    <SheetClose key={link.name} asChild>
+                      <Link
+                        href={link.href}
+                        className="text-lg font-medium text-white hover:text-primary transition-colors"
+                      >
+                        {link.name}
+                      </Link>
+                    </SheetClose>
                   ))}
                 </nav>
               </div>
